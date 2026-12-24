@@ -94,8 +94,8 @@ Windows 服务由 nssm 外部托管：Scoop 虽有运行进程检测，但对 Lo
 
 ## tern
 
-Stencil 的 Tern 使用官方免安装 zip（x64 / ARM64，包内为 `tern/`，含已签名的 `tern.exe`、`tern.com`、`conpty.dll` 和 `OpenConsole.exe`），不执行 Inno Setup 安装器。安装后终端命令 `tern` 由 `tern.com` shim 提供，开始菜单快捷方式启动 `tern.exe`。
+Stencil Labs 的 Tern 是开源（MIT）的 Rust 原生终端；清单使用官方 GitHub Releases 的免安装 zip（x64 / ARM64，包内为 `tern/`，含已签名的 `tern.exe`、`tern.com`、`conpty.dll` 和 `OpenConsole.exe`），不执行 Inno Setup 安装器。安装后终端命令 `tern` 由 `tern.com` shim 提供，开始菜单快捷方式启动 `tern.exe`。
 
 应用设置与插件位于 `%APPDATA%\Tern`，状态与日志位于 `%LOCALAPPDATA%\Tern`，不受 Scoop `persist` 管理；可在 Settings › General › System 中启用或关闭 Windows Explorer 集成。Tern 默认每小时检查并安装更新（Settings › General › Update automatically），请关闭内置更新并用 `scoop update tern`，避免应用内更新绕过 Scoop 修改版本目录。
 
-当前清单为 `1.0.3` 构建 `20261223-151650-8055aad`。官方 build API 公开返回 `latest.version` 及文件 SHA-256，但便携 zip 下载地址包含构建 ID，无法按版本号推导，因此清单没有 `autoupdate`，`checkver` 仅检测版本。后续更新时从 `https://build.stencil.so/tern` 或 `https://build.stencil.so/api/products` 获取 x64 / ARM64 便携 zip 的构建 ID 与 SHA-256，替换清单中的版本、URL 与哈希后运行校验。
+清单通过 `stencil-hq/tern` 官方 GitHub Releases 自动跟进版本：`checkver` 读取最新稳定 release，`autoupdate` 同步 x64 / ARM64 便携 zip 链接，并从对应版本的 `SHA256SUMS.txt` 提取 SHA-256。当前为 `1.0.3`；上游发布同时提供 `SHA256SUMS.txt.p7s` 签名。

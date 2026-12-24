@@ -46,7 +46,7 @@ scoop install crate/<app>    # <app> 取下方清单中的名字
 | `komari-agent`            | [komari-monitor/komari-agent](https://github.com/komari-monitor/komari-agent) | Komari 监控探针（Windows x86 / x64 / ARM64）；服务由 nssm 外部托管     |
 | `lume`                    | [HloongDev/Lumedesktop](https://github.com/HloongDev/Lumedesktop) | Windows 桌面美化客户端：壁纸、Dock、灵动岛与桌面组件                    |
 | `navicat-premium-lite-cs` | [Navicat Premium Lite](https://www.navicat.com.cn/products/navicat-premium-lite) | Navicat Premium Lite 简体中文版（Freeware）                             |
-| `tern`                    | [Stencil Tern](https://stencil.so/tern)                                                               | Stencil 的 Rust 原生终端工作区；持久化 daemon 会话、原生 blocks 与 omp 集成（x64 / ARM64） |
+| `tern`                    | [stencil-hq/tern](https://github.com/stencil-hq/tern)                                                  | Stencil Labs 的 Rust 原生终端工作区；持久化 daemon 会话、原生 blocks 与 omp 集成（x64 / ARM64） |
 
 ## 安装形态
 
@@ -94,7 +94,7 @@ scoop install crate/<app>    # <app> 取下方清单中的名字
 - `rust-anything` 上游也有 `erkamyaman/scoop-bucket` 同名包；卸载前先运行 `rust-anything setup --remove`，否则会留下指向已删除 shim 的 agent 配置。
 - `komari-agent` 的 Windows 服务由 nssm 外部托管，Scoop 不自动注册或注销：升级前 `Stop-Service komari-agent`，更新后 `Start-Service komari-agent`；卸载前先 `Stop-Service` 再 `nssm remove komari-agent confirm`。`pre_uninstall` 会在服务仍存在时发出警告但不会阻止卸载：忽略警告可能导致运行中的服务使卸载中途失败，或留下指向已删除程序的残留服务。模板默认禁用 agent 自更新，安装后需填写 endpoint/token。
 - `games` bucket 也有同名 `steam-achievement-manager` 清单；要使用本桶版本时请运行 `scoop install crate/steam-achievement-manager`。
-- `tern` 的便携 zip 下载 URL 含构建 ID（当前为 `20261223-151650-8055aad`），无法仅按版本号推导，因此清单没有 `autoupdate`；更新时需从官方 build API/页面获取 x64 / ARM64 新链接并手动替换版本、URL 与哈希。请在应用 Settings › General 关闭 `Update automatically`，统一用 `scoop update tern`；内置更新器可能绕过 Scoop 修改安装目录。配置、插件和日志位于 `%APPDATA%\Tern` 与 `%LOCALAPPDATA%\Tern`，不受 Scoop persist 管理。
+- `tern` 通过官方 GitHub Releases 自动跟进版本；x64 / ARM64 便携 zip 与 `SHA256SUMS.txt` 均来自 `stencil-hq/tern` release 资产。请在应用 Settings › General 关闭 `Update automatically`，统一用 `scoop update tern`；内置更新器可能绕过 Scoop 修改安装目录。配置、插件和日志位于 `%APPDATA%\Tern` 与 `%LOCALAPPDATA%\Tern`，不受 Scoop persist 管理。
 
 ## 详细文档
 
