@@ -47,6 +47,7 @@ scoop install crate/<app>    # <app> 取下方清单中的名字
 | `lume`                    | [HloongDev/Lumedesktop](https://github.com/HloongDev/Lumedesktop) | Windows 桌面美化客户端：壁纸、Dock、灵动岛与桌面组件                    |
 | `navicat-premium-lite-cs` | [Navicat Premium Lite](https://www.navicat.com.cn/products/navicat-premium-lite) | Navicat Premium Lite 简体中文版（Freeware）                             |
 | `tern`                    | [stencil-hq/tern](https://github.com/stencil-hq/tern)                                                  | Stencil Labs 的 Rust 原生终端工作区；持久化 daemon 会话、原生 blocks 与 omp 集成（x64 / ARM64） |
+| `ovnfs`                   | [stencil-hq/ovnfs](https://github.com/stencil-hq/ovnfs)                                                | 为 Agent 提供隔离的写时复制工作副本；对任意文件夹创建轻量 checkout（x64 / ARM64） |
 
 ## 安装形态
 
@@ -76,6 +77,7 @@ scoop install crate/<app>    # <app> 取下方清单中的名字
 | `lume`                                   | Inno Setup 安装包解包为便携目录（x64）；快捷方式指向实际版本目录（避开 `current` junction），`Data`、`Wallpapers` 走 persist，需要 WebView2 Runtime |
 | `navicat-premium-lite-cs`                | 官方 Inno Setup 安装包解包为便携目录（x64）；设置位于 HKCU 和 `Documents\Navicat`，不受 Scoop persist 管理                    |
 | `tern`                                   | 官方免安装 zip（x64 / ARM64，包内 `tern/`），解压即用；不执行 Inno Setup 安装器；配置/状态在 `%APPDATA%\Tern` 与 `%LOCALAPPDATA%\Tern` |
+| `ovnfs`                                  | 官方便携 zip（x64 / ARM64，包内根目录为单个 `ovnfs.exe`），解压即用；启动按需常驻 daemon，状态/配置不受 Scoop persist 管理，WinFsp 可选 |
 
 ## 注意事项
 
@@ -95,6 +97,7 @@ scoop install crate/<app>    # <app> 取下方清单中的名字
 - `komari-agent` 的 Windows 服务由 nssm 外部托管，Scoop 不自动注册或注销：升级前 `Stop-Service komari-agent`，更新后 `Start-Service komari-agent`；卸载前先 `Stop-Service` 再 `nssm remove komari-agent confirm`。`pre_uninstall` 会在服务仍存在时发出警告但不会阻止卸载：忽略警告可能导致运行中的服务使卸载中途失败，或留下指向已删除程序的残留服务。模板默认禁用 agent 自更新，安装后需填写 endpoint/token。
 - `games` bucket 也有同名 `steam-achievement-manager` 清单；要使用本桶版本时请运行 `scoop install crate/steam-achievement-manager`。
 - `tern` 通过官方 GitHub Releases 自动跟进版本；x64 / ARM64 便携 zip 与 `SHA256SUMS.txt` 均来自 `stencil-hq/tern` release 资产。请在应用 Settings › General 关闭 `Update automatically`，统一用 `scoop update tern`；内置更新器可能绕过 Scoop 修改安装目录。配置、插件和日志位于 `%APPDATA%\Tern` 与 `%LOCALAPPDATA%\Tern`，不受 Scoop persist 管理。
+- `ovnfs` 请用 `scoop update ovnfs` 更新，不要运行 `ovnfs update`（会原位替换 Scoop 管理的二进制）；升级/卸载前先运行 `ovnfs stop`，挂载正被使用时先退出占用程序（第二次 `stop` 会强制卸载，可能中断正在使用的 checkout），更新后按需运行 `ovnfs restart`。状态在 `%LOCALAPPDATA%\ovnfs`，配置在 `%USERPROFILE%\.o2\ovnfs.yml`，默认挂载 `O:`；WinFsp 可选，未安装时回退 SMB。
 
 ## 详细文档
 
@@ -143,3 +146,4 @@ scoop install crate/<app>    # <app> 取下方清单中的名字
 | `lume`                                       | AGPL-3.0-only    |
 | `navicat-premium-lite-cs`                    | Freeware         |
 | `tern`                                       | MIT              |
+| `ovnfs`                                      | MIT              |

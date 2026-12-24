@@ -99,3 +99,11 @@ Stencil Labs 的 Tern 是开源（MIT）的 Rust 原生终端；清单使用官�
 应用设置与插件位于 `%APPDATA%\Tern`，状态与日志位于 `%LOCALAPPDATA%\Tern`，不受 Scoop `persist` 管理；可在 Settings › General › System 中启用或关闭 Windows Explorer 集成。Tern 默认每小时检查并安装更新（Settings › General › Update automatically），请关闭内置更新并用 `scoop update tern`，避免应用内更新绕过 Scoop 修改版本目录。
 
 清单通过 `stencil-hq/tern` 官方 GitHub Releases 自动跟进版本：`checkver` 读取最新稳定 release，`autoupdate` 同步 x64 / ARM64 便携 zip 链接，并从对应版本的 `SHA256SUMS.txt` 提取 SHA-256。当前为 `1.0.3`；上游发布同时提供 `SHA256SUMS.txt.p7s` 签名。
+
+## ovnfs
+
+官方 GitHub Releases 提供 Windows x64 / ARM64 便携 zip，压缩包根目录就是单个 `ovnfs.exe`，清单直接设置 `bin`，不执行安装器。ovnfs 会在首次使用时按需启动当前用户的常驻 daemon，默认通过 `O:` 盘提供 checkout 挂载；没有 Windows 服务或管理员安装步骤。WinFsp 是可选后端：Windows 安装了 WinFsp 且 SMB 客户端只拨 445 端口时默认使用它，否则默认回退 SMB；未安装 WinFsp 不影响基本使用，安装 WinFsp 本身需要管理员权限。
+
+状态目录为 `%LOCALAPPDATA%\ovnfs`，配置为 `%USERPROFILE%\.o2\ovnfs.yml`，默认挂载为 `O:`（可用配置或 `OVNFS_STATE` / `OVNFS_MOUNT` 覆盖），都不由 Scoop `persist` 管理，卸载也不会自动删除。
+
+不要运行 `ovnfs update`：它会原位替换自身二进制，绕过 Scoop 的版本记录；统一用 `scoop update ovnfs` 更新。升级或卸载前先运行 `ovnfs stop` 停止 daemon；如果挂载上仍有程序在使用，`stop` 会失败（第二次 `stop` 会强制卸载，可能中断正在使用的 checkout，请先退出相关程序）。更新后如果 daemon 仍在运行旧版本，运行 `ovnfs restart` 切换到新二进制。清单没有添加 `pre_uninstall` 自动停止 hook，避免在挂载繁忙时强制卸载或中断未提交工作，停止/重启由用户按上述步骤控制。
