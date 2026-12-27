@@ -98,7 +98,7 @@ Stencil Labs 的 Tern 是开源（MIT）的 Rust 原生终端；清单使用官�
 
 应用设置与插件位于 `%APPDATA%\Tern`，状态与日志位于 `%LOCALAPPDATA%\Tern`，不受 Scoop `persist` 管理；可在 Settings › General › System 中启用或关闭 Windows Explorer 集成。Tern 默认每小时检查并安装更新（Settings › General › Update automatically），请关闭内置更新并用 `scoop update tern`，避免应用内更新绕过 Scoop 修改版本目录。
 
-清单通过 `stencil-hq/tern` 官方 GitHub Releases 自动跟进版本：`checkver` 读取最新稳定 release，`autoupdate` 同步 x64 / ARM64 便携 zip 链接，并从对应版本的 `SHA256SUMS.txt` 提取 SHA-256。当前为 `1.0.3`；上游发布同时提供 `SHA256SUMS.txt.p7s` 签名。
+清单通过 `stencil-hq/tern` 官方 GitHub Releases 自动跟进版本：`checkver` 读取最新稳定 release，`autoupdate` 同步 x64 / ARM64 便携 zip 链接，并从对应版本的 `SHA256SUMS.txt` 提取 SHA-256。上游发布同时提供 `SHA256SUMS.txt.p7s` 签名。
 
 ## ovnfs
 

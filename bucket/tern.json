@@ -23,7 +23,7 @@
         ]
     ],
     "notes": [
-        "Official stable release v1.0.3 from stencil-hq/tern.",
+        "Official stable release from stencil-hq/tern.",
         "Turn off 'Update automatically' in Settings > General and update with Scoop; the built-in updater can modify the Scoop-managed directory.",
         "Config and state live in %APPDATA%\\Tern and %LOCALAPPDATA%\\Tern and are not managed by Scoop persist.",
         "The terminal command 'tern' is provided via shim; the desktop app shortcut is 'Tern'."
