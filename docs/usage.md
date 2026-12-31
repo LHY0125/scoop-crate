@@ -92,14 +92,6 @@ Windows 服务由 nssm 外部托管：Scoop 虽有运行进程检测，但对 Lo
 
 便携 zip（x64 / ARM64），启动时通常请求管理员权限。配置默认位于 `%LOCALAPPDATA%\TubaWinUi3`，也可通过应用内的 `.config_location` 设置改用便携目录；内置第三方工具可能被 Defender 误报。上游另维护 `luolangaga/scoop-tubatools`，包名是单数 `tubatool`，与本桶 `tubatools` 不是同一个包，避免同时安装造成快捷方式或数据混淆。
 
-## tern
-
-Stencil Labs 的 Tern 是开源（MIT）的 Rust 原生终端；清单使用官方 GitHub Releases 的免安装 zip（x64 / ARM64，包内为 `tern/`，含已签名的 `tern.exe`、`tern.com`、`conpty.dll` 和 `OpenConsole.exe`），不执行 Inno Setup 安装器。安装后终端命令 `tern` 由 `tern.com` shim 提供，开始菜单快捷方式启动 `tern.exe`。
-
-应用设置与插件位于 `%APPDATA%\Tern`，状态与日志位于 `%LOCALAPPDATA%\Tern`，不受 Scoop `persist` 管理；可在 Settings › General › System 中启用或关闭 Windows Explorer 集成。Tern 默认每小时检查并安装更新（Settings › General › Update automatically），请关闭内置更新并用 `scoop update tern`，避免应用内更新绕过 Scoop 修改版本目录。
-
-清单通过 `stencil-hq/tern` 官方 GitHub Releases 自动跟进版本：`checkver` 读取最新稳定 release，`autoupdate` 同步 x64 / ARM64 便携 zip 链接，并从对应版本的 `SHA256SUMS.txt` 提取 SHA-256。上游发布同时提供 `SHA256SUMS.txt.p7s` 签名。
-
 ## ovnfs
 
 官方 GitHub Releases 提供 Windows x64 / ARM64 便携 zip，压缩包根目录就是单个 `ovnfs.exe`，清单直接设置 `bin`，不执行安装器。ovnfs 会在首次使用时按需启动当前用户的常驻 daemon，默认通过 `O:` 盘提供 checkout 挂载；没有 Windows 服务或管理员安装步骤。WinFsp 是可选后端：Windows 安装了 WinFsp 且 SMB 客户端只拨 445 端口时默认使用它，否则默认回退 SMB；未安装 WinFsp 不影响基本使用，安装 WinFsp 本身需要管理员权限。
